@@ -1,0 +1,17 @@
+﻿[package]
+name = "incrementer"
+version = "0.1.0"
+edition = "2021"
+authors = ["ex1234"]
+
+[dependencies]
+ink = { version = "4", default-features = false }
+
+[lib]
+name = "incrementer"
+path = "lib.rs"
+crate-type = ["cdylib"]
+
+[features]
+default = ["std"]
+std = ["ink/std"]
