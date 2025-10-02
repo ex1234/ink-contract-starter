@@ -13,8 +13,25 @@ Minimal **Rust ink!** contract (Wasm for Polkadot/Substrate).
 
 ## Quickstart
 `ash
-# install Rust + cargo-contract: https://use.ink/getting-started
 rustup --version
 cargo contract --version
 cargo contract build
+# install: https://use.ink/getting-started
 `
+"@
+
+ = @"
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: stable
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo install cargo-contract --locked
+      - run: cargo contract build
