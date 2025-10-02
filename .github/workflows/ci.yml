@@ -1,1 +1,4 @@
 ﻿
+      - run: cargo test
+      - run: cargo clippy -- -D warnings
+
